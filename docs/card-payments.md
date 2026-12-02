@@ -90,7 +90,7 @@ Each row is one scenario. Submit the card number as shown with any future expiry
 | `5100000000000065` | any             | Declined, `responseCode` `PAYMENT_REJECTED_OTHER_REASON` |
 | `378282246310005`  | any             | Declined, `responseCode` `CARD_NETWORK_NOT_SUPPORTED`    |
 
-- The amount decides 3DS for an approving card: below 500 in the payment's currency the payment is approved without 3DS; from 500 on it goes through a 3DS challenge. The sandbox challenge page offers **Approve** and **Decline**: Approve completes the payment, Decline declines it with `responseCode` `THREE_DS_FAILED`, and leaving the page unanswered declines it with `THREE_DS_EXPIRED` once the challenge times out. A declining card is declined at any amount, without 3DS.
+- The amount decides 3DS for an approving card: below 100 in the payment's currency the payment is approved without 3DS; from 100 on it goes through a 3DS challenge. The sandbox challenge page offers **Approve** and **Decline**: Approve completes the payment, Decline declines it with `responseCode` `THREE_DS_FAILED`, and leaving the page unanswered declines it with `THREE_DS_EXPIRED` once the challenge times out. A declining card is declined at any amount, without 3DS.
 - Test cards are exempt from the [card whitelist](blocklist-and-whitelist.md#card-whitelist) and from the consecutive-decline block, so a declining card can be retried as often as needed.
 - Use reachable `successUrl` and `failureUrl` values when testing so you can observe the redirect behaviour.
 - Use a unique `externalId` for each test payment to avoid `409 Conflict` errors.
